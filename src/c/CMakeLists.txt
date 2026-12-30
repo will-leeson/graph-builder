@@ -1,3 +1,12 @@
+# The Clang classes we derive from only export typeinfo in RTTI-enabled builds.
+if(DEFINED LLVM_ENABLE_RTTI AND NOT LLVM_ENABLE_RTTI)
+  if(MSVC)
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/GR->)
+  else()
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>)
+  endif()
+endif()
+
 add_subdirectory(utils)
 add_subdirectory(ast)
 add_subdirectory(icfg)
